@@ -15,7 +15,7 @@ jobs:
     name: Shellcheck
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Run ShellCheck
         run: |
           sudo apt-get install shellcheck
@@ -78,13 +78,13 @@ jobs:
           # Delete the command line tools to make sure they don't get our builds
           # messed up with newer macOS SDK stuff.
           sudo rm -rf /Library/Developer/CommandLineTools
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
         with:
           submodules: recursive
           # Needed for script/package.sh to work
           fetch-depth: 0
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version-file: '.nvmrc'
       - name: Install dependencies
@@ -93,6 +93,9 @@ jobs:
         run: npm run prettier
       - name: Build tools
         run: npm run check
+      - name: Install extra dependencies for building Git on Windows
+        if: matrix.targetPlatform == 'win32'
+        run: choco install unzip -y --no-progress
       - name: Install extra dependencies for building Git on Ubuntu (x64)
         if: matrix.targetPlatform == 'ubuntu' && matrix.arch == 'x64'
         run: |
@@ -110,6 +113,7 @@ jobs:
           sudo sed -i "s/^deb/deb [arch=amd64,i386]/g" /etc/apt/sources.list
           echo "deb [arch=arm64,armhf] http://azure.ports.ubuntu.com/ $(lsb_release -s -c) main universe multiverse restricted" | sudo tee -a /etc/apt/sources.list
           echo "deb [arch=arm64,armhf] http://azure.ports.ubuntu.com/ $(lsb_release -s -c)-updates main universe multiverse restricted" | sudo tee -a /etc/apt/sources.list
+          echo "deb [arch=arm64,armhf] http://azure.ports.ubuntu.com/ $(lsb_release -s -c)-security main universe multiverse restricted" | sudo tee -a /etc/apt/sources.list
           sudo dpkg --add-architecture arm64
           sudo apt-get update
           sudo apt-get install -y gcc-aarch64-linux-gnu binutils-aarch64-linux-gnu libcurl4-openssl-dev:arm64 zlib1g-dev:arm64 libssl-dev:arm64 gettext
@@ -119,6 +123,7 @@ jobs:
           sudo sed -i "s/^deb/deb [arch=amd64,i386]/g" /etc/apt/sources.list
           echo "deb [arch=arm64,armhf] http://azure.ports.ubuntu.com/ $(lsb_release -s -c) main universe multiverse restricted" | sudo tee -a /etc/apt/sources.list
           echo "deb [arch=arm64,armhf] http://azure.ports.ubuntu.com/ $(lsb_release -s -c)-updates main universe multiverse restricted" | sudo tee -a /etc/apt/sources.list
+          echo "deb [arch=arm64,armhf] http://azure.ports.ubuntu.com/ $(lsb_release -s -c)-security main universe multiverse restricted" | sudo tee -a /etc/apt/sources.list
           sudo dpkg --add-architecture armhf
           sudo apt-get update
           sudo apt-get install -y gcc-arm-linux-gnueabihf binutils-arm-linux-gnueabihf libcurl4-openssl-dev:armhf zlib1g-dev:armhf libssl-dev:armhf gettext
@@ -135,7 +140,7 @@ jobs:
           TARGET_PLATFORM: ${{ matrix.targetPlatform }}
           TARGET_ARCH: ${{ matrix.arch }}
       - name: Upload output artifacts
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name:
             dugite-native-${{ matrix.targetPlatform }}-${{ matrix.arch }}-output

@@ -5,7 +5,7 @@ verify_lfs_contents() {
   CONTENTS=""
 
   if [[ "$1" == *.zip ]]; then
-    CONTENTS=$(unzip -qql "$1")
+    CONTENTS=$(unzip -Z1 "$1")
   elif [[ "$1" == *.tar.gz ]]; then
     CONTENTS=$(tar -tzf "$1")
   else
@@ -18,7 +18,7 @@ verify_lfs_contents() {
     exit 1
   }
 
-  TOPLEVEL=$(echo "$CONTENTS" | cut -d/ -f2 | sort | uniq | grep .)
+  TOPLEVEL=$(echo "$CONTENTS" | tr -d '\r' | cut -d/ -f2 | sort | uniq | grep .)
   
   # Sanity check to make sure we react if git-lfs starts adding more stuff to
   # their release packages. Note that this only looks that the top
