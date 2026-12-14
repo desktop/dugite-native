@@ -5,7 +5,7 @@ verify_lfs_contents() {
   CONTENTS=""
 
   if [[ "$1" == *.zip ]]; then
-    CONTENTS=$(unzip -qql "$1")
+    CONTENTS=$(unzip -Z1 "$1")
   elif [[ "$1" == *.tar.gz ]]; then
     CONTENTS=$(tar -tzf "$1")
   else
