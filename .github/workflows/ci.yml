@@ -93,6 +93,9 @@ jobs:
         run: npm run prettier
       - name: Build tools
         run: npm run check
+      - name: Install extra dependencies for building Git on Windows
+        if: matrix.targetPlatform == 'win32'
+        run: choco install unzip -y --no-progress
       - name: Install extra dependencies for building Git on Ubuntu (x64)
         if: matrix.targetPlatform == 'ubuntu' && matrix.arch == 'x64'
         run: |
@@ -110,6 +113,7 @@ jobs:
           sudo sed -i "s/^deb/deb [arch=amd64,i386]/g" /etc/apt/sources.list
           echo "deb [arch=arm64,armhf] http://azure.ports.ubuntu.com/ $(lsb_release -s -c) main universe multiverse restricted" | sudo tee -a /etc/apt/sources.list
           echo "deb [arch=arm64,armhf] http://azure.ports.ubuntu.com/ $(lsb_release -s -c)-updates main universe multiverse restricted" | sudo tee -a /etc/apt/sources.list
+          echo "deb [arch=arm64,armhf] http://azure.ports.ubuntu.com/ $(lsb_release -s -c)-security main universe multiverse restricted" | sudo tee -a /etc/apt/sources.list
           sudo dpkg --add-architecture arm64
           sudo apt-get update
           sudo apt-get install -y gcc-aarch64-linux-gnu binutils-aarch64-linux-gnu libcurl4-openssl-dev:arm64 zlib1g-dev:arm64 libssl-dev:arm64 gettext
@@ -119,6 +123,7 @@ jobs:
           sudo sed -i "s/^deb/deb [arch=amd64,i386]/g" /etc/apt/sources.list
           echo "deb [arch=arm64,armhf] http://azure.ports.ubuntu.com/ $(lsb_release -s -c) main universe multiverse restricted" | sudo tee -a /etc/apt/sources.list
           echo "deb [arch=arm64,armhf] http://azure.ports.ubuntu.com/ $(lsb_release -s -c)-updates main universe multiverse restricted" | sudo tee -a /etc/apt/sources.list
+          echo "deb [arch=arm64,armhf] http://azure.ports.ubuntu.com/ $(lsb_release -s -c)-security main universe multiverse restricted" | sudo tee -a /etc/apt/sources.list
           sudo dpkg --add-architecture armhf
           sudo apt-get update
           sudo apt-get install -y gcc-arm-linux-gnueabihf binutils-arm-linux-gnueabihf libcurl4-openssl-dev:armhf zlib1g-dev:armhf libssl-dev:armhf gettext
