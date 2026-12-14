@@ -6,6 +6,15 @@
 # So in order to be able to provide our own sane defaults that can be overriden
 # by the user's global and local configuration we'll tell Git that this file
 # is the system level config (and import the actual system level config)
+
+# Default auto-maintenance back to gc (pre-Git 2.54 behavior) to avoid
+# aggressive geometric repacking while still allowing /etc/gitconfig, global,
+# and local config to override it.
+# See https://github.com/desktop/desktop/issues/23115
+# and https://github.com/desktop/desktop/issues/23361
+[maintenance]
+  strategy = gc
+
 [include]
   path=/etc/gitconfig
 
