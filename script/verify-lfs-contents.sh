@@ -18,7 +18,7 @@ verify_lfs_contents() {
     exit 1
   }
 
-  TOPLEVEL=$(echo "$CONTENTS" | cut -d/ -f2 | sort | uniq | grep .)
+  TOPLEVEL=$(echo "$CONTENTS" | tr -d '\r' | cut -d/ -f2 | sort | uniq | grep .)
   
   # Sanity check to make sure we react if git-lfs starts adding more stuff to
   # their release packages. Note that this only looks that the top
