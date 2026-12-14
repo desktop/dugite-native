@@ -117,6 +117,13 @@ git config --file "$SYSTEM_CONFIG" core.fscache "true"
 git config --file "$SYSTEM_CONFIG" http.sslBackend "schannel"
 git config --file "$SYSTEM_CONFIG" credential.https://dev.azure.com.useHttpPath "true"
 
+# Default auto-maintenance back to gc (pre-Git 2.54 behavior) to avoid
+# synchronous foreground geometric repacks on Windows while still allowing
+# global and local config to override it.
+# See https://github.com/desktop/desktop/issues/23115
+# and https://github.com/desktop/desktop/issues/23361
+git config --file "$SYSTEM_CONFIG" maintenance.strategy "gc"
+
 # See https://github.com/desktop/desktop/issues/4817#issuecomment-393241303
 # Even though it's not set openssl will auto-discover the one we ship because
 # it sits in the right location already. So users manually switching
